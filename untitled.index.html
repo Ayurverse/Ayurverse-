@@ -1,0 +1,288 @@
+<!--
+AyurVerse - Single-file responsive HTML website
+Instructions:
+1. Save this file as `index.html`.
+2. Replace `assets/logo.png` with your logo file (or set the <img> src to your uploaded logo URL).
+3. For the contact form to work, replace `YOUR_FORMSPREE_ENDPOINT` with your Formspree endpoint or configure your backend.
+4. You can host this on Netlify / Vercel / GitHub Pages / any static host.
+5. Edit product entries in the "Products" section as needed.
+--><!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AyurVerse — Natural Ayurvedic Remedies</title>
+  <meta name="description" content="AyurVerse — Premium Ayurvedic pharma products crafted with traditional wisdom and modern quality standards.">
+  <link rel="icon" href="assets/favicon.png" />
+  <style>
+    :root{
+      --green:#11683b; /* brand deep green */
+      --accent:#8fbf72; /* light herbal green */
+      --gold:#c69b4a; /* subtle gold */
+      --muted:#6b6b6b;
+      --max-width:1100px;
+      --radius:16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:#111;background:#fafaf7;line-height:1.6}
+    .container{max-width:var(--max-width);margin:0 auto;padding:24px}
+    header{background:linear-gradient(180deg,rgba(17,104,59,0.03),transparent);position:sticky;top:0;backdrop-filter:saturate(120%);z-index:30}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:56px;width:56px;object-fit:contain;border-radius:12px}
+    .logo h1{font-size:20px;margin:0;color:var(--green);letter-spacing:0.4px}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a.cta{background:var(--green);color:#fff;padding:10px 14px;border-radius:10px}/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:36px 0}
+.hero h2{font-size:36px;margin:0;color:var(--green)}
+.hero p{color:var(--muted);font-size:16px}
+.hero .actions{margin-top:18px}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.btn.primary{background:var(--green);color:#fff}
+.btn.ghost{border:2px solid var(--green);color:var(--green);background:transparent}
+
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(10,20,15,0.06)}
+.small{font-size:14px;color:var(--muted)}
+
+/* Sections */
+section{padding:36px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{display:flex;flex-direction:column;gap:12px}
+.product img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+.product h4{margin:0}
+
+/* Research & blog list */
+.list{display:flex;flex-direction:column;gap:12px}
+.list-item{display:flex;gap:14px;align-items:flex-start}
+.list-item img{width:86px;height:66px;object-fit:cover;border-radius:8px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 420px;gap:24px}
+form{display:flex;flex-direction:column;gap:12px}
+input,textarea,select{padding:12px;border-radius:8px;border:1px solid #e6e6e6;font-size:15px}
+textarea{min-height:140px;resize:vertical}
+.muted{color:var(--muted);font-size:13px}
+
+footer{padding:28px 0;border-top:1px solid #f0efe9;margin-top:28px}
+.footer-grid{display:flex;justify-content:space-between;align-items:center}
+
+/* Responsive */
+@media (max-width:1000px){.hero{grid-template-columns:1fr} .product img{height:160px} .grid{grid-template-columns:repeat(2,1fr)} .contact-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.grid{grid-template-columns:1fr} nav a{display:none} .logo h1{font-size:18px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="assets/logo.png" alt="AyurVerse logo" />
+        <div>
+          <h1>AyurVerse</h1>
+          <div class="small">Natural. Trusted. Ayurvedic.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#research">Research</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="cta">Enquire</a>
+      </nav>
+    </div>
+  </header>  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Ayurvedic medicines crafted with centuries of wisdom and modern quality.</h2>
+        <p>AyurVerse brings you clinically-tested, ethically-sourced Ayurvedic formulations for daily wellbeing. From traditional churna to modern herbal capsules — every product is manufactured with strict GMP and quality checks.</p>
+        <div class="actions">
+          <a href="#products" class="btn primary">Explore Products</a>
+          <a href="#contact" class="btn ghost">Contact Sales</a>
+        </div><div style="margin-top:20px;display:flex;gap:12px">
+      <div class="card" style="display:flex;gap:12px;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--accent),#eaf5e8);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--green)">GMP</div>
+        <div>
+          <div style="font-weight:700">GMP Certified</div>
+          <div class="small">Manufactured in certified facilities</div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:12px;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--gold),#fbf5e6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#805e2b">QC</div>
+        <div>
+          <div style="font-weight:700">Quality Tested</div>
+          <div class="small">Batch-wise lab testing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="text-align:center">
+      <img src="assets/hero-product.jpg" alt="Herbal products" style="width:100%;height:260px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+      <div style="font-weight:700;color:var(--green)">Featured: Triphala Immunity Syrup</div>
+      <div class="small">Natural immune support with time-tested herbs.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="card">
+    <h3>About AyurVerse</h3>
+    <p class="muted">AyurVerse is an Ayurvedic pharmaceutical company dedicated to bringing authentic, high-quality herbal remedies to families worldwide. We combine classical Ayurvedic formulations with modern manufacturing and lab testing to ensure safety and efficacy.</p>
+    <div style="display:flex;gap:18px;margin-top:16px">
+      <div style="flex:1">
+        <h4 style="margin:0;color:var(--green)">Mission</h4>
+        <p class="small">To restore natural wellbeing using evidence-backed Ayurvedic medicines.</p>
+      </div>
+      <div style="flex:1">
+        <h4 style="margin:0;color:var(--green)">Vision</h4>
+        <p class="small">Trusted Ayurvedic care available for every household.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h3>Our Products</h3>
+    <div class="small">Ethically sourced • Laboratory tested • Sustainable packaging</div>
+  </div>
+
+  <div class="grid">
+    <!-- Product 1 -->
+    <div class="card product">
+      <img src="assets/product1.jpg" alt="Product 1">
+      <h4>Triphala Churna</h4>
+      <div class="small">Herbal detox & digestive support — 100% natural powders.</div>
+      <div style="margin-top:8px"><a class="btn ghost" href="#contact">Enquire</a></div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card product">
+      <img src="assets/product2.jpg" alt="Product 2">
+      <h4>AyurVerse Immunity Syrup</h4>
+      <div class="small">Syrup with giloy & ashwagandha for daily immunity support.</div>
+      <div style="margin-top:8px"><a class="btn ghost" href="#contact">Enquire</a></div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card product">
+      <img src="assets/product3.jpg" alt="Product 3">
+      <h4>Herbal Joint Capsules</h4>
+      <div class="small">Traditionally formulated for joint comfort and mobility.</div>
+      <div style="margin-top:8px"><a class="btn ghost" href="#contact">Enquire</a></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:18px">
+    <a href="#products" class="btn primary">View full catalogue</a>
+  </div>
+</section>
+
+<section id="research">
+  <h3>Research & Quality</h3>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+    <div class="card" style="flex:1;min-width:280px">
+      <h4 style="margin-top:0">Quality Assurance</h4>
+      <p class="small">We follow robust quality checks including raw-material testing, heavy-metal screening, microbial load tests, and stability studies.</p>
+    </div>
+    <div class="card" style="flex:1;min-width:280px">
+      <h4 style="margin-top:0">Clinical Studies</h4>
+      <p class="small">Selected products undergo observational and small-scale clinical evaluations to document efficacy and safety.</p>
+    </div>
+    <div class="card" style="flex:1;min-width:280px">
+      <h4 style="margin-top:0">Sustainability</h4>
+      <p class="small">We source herbs from certified organic smallholder farms and use recyclable packaging wherever possible.</p>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>From Our Blog</h3>
+    <a href="#blog" class="small">Visit blog →</a>
+  </div>
+
+  <div class="list" style="margin-top:12px">
+    <div class="list-item card">
+      <img src="assets/blog1.jpg" alt="blog">
+      <div>
+        <div style="font-weight:700">Understanding Triphala: Benefits & Uses</div>
+        <div class="small">A short primer on how Triphala benefits digestion and immunity.</div>
+      </div>
+    </div>
+
+    <div class="list-item card">
+      <img src="assets/blog2.jpg" alt="blog2">
+      <div>
+        <div style="font-weight:700">Herbs for Stress Relief</div>
+        <div class="small">Which Ayurvedic herbs help with modern-day stress and sleep?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h3>Contact & Enquiry</h3>
+  <div class="contact-grid">
+    <div class="card">
+      <p class="small">Want to partner, buy in bulk, or ask about our formulations? Use the form to send an enquiry — we'll get back within 1–2 business days.</p>
+
+      <!-- Contact form: replace action URL with your Formspree endpoint or backend URL -->
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT" method="POST">
+        <input type="text" name="name" placeholder="Full name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="tel" name="phone" placeholder="Phone number">
+        <select name="enquiry_type">
+          <option value="general">General enquiry</option>
+          <option value="bulk">Bulk orders / Distribution</option>
+          <option value="research">Research / Collaboration</option>
+        </select>
+        <textarea name="message" placeholder="Tell us about your enquiry" required></textarea>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button type="submit" class="btn primary">Send Enquiry</button>
+          <div class="muted">Or email us at <a href="mailto:info@ayurverse.com">info@ayurverse.com</a></div>
+        </div>
+      </form>
+
+      <script>
+        // Client-side form success feedback. Configure server-side separately.
+        document.getElementById('contactForm').addEventListener('submit', function(e){
+          // allow default form POST which Formspree can handle.
+          // Show a quick message and disable the button to prevent double submits.
+          var btn = this.querySelector('button[type=submit]');
+          btn.disabled = true; btn.textContent = 'Sending...';
+          setTimeout(function(){btn.textContent = 'Sent — Thank you!'}, 2500);
+        });
+      </script>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">Our Office</h4>
+      <div class="small">AyurVerse Pharmaceuticals Pvt. Ltd.<br>Gujarat, India</div>
+      <div style="height:12px"></div>
+      <div class="small"><strong>Phone:</strong> +91 98XXXXXXX</div>
+      <div class="small"><strong>Email:</strong> info@ayurverse.com</div>
+
+      <div style="height:12px"></div>
+      <!-- Placeholder Google Map embed - replace src with your location iframe -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0!2d72.5714!3d23.0225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1"
+        width="100%" height="220" style="border:0;border-radius:8px" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="small">© <strong>AyurVerse</strong> — All Rights Reserved</div>
+    <div class="small">Follow us: Instagram • Facebook • LinkedIn</div>
+  </div>
+</footer>
+
+  </main>
+</body>
+</html>
